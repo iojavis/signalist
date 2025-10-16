@@ -6,12 +6,24 @@ import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
+/**
+ * Renders a wrapped Radix DropdownMenu root with an internal data-slot attribute.
+ *
+ * The component forwards all received props to the underlying Radix DropdownMenu root and sets data-slot="dropdown-menu".
+ *
+ * @returns The rendered DropdownMenu root element with forwarded props and the `data-slot="dropdown-menu"` attribute.
+ */
 function DropdownMenu({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
   return <DropdownMenuPrimitive.Root data-slot="dropdown-menu" {...props} />
 }
 
+/**
+ * Wraps Radix's DropdownMenu Portal, forwarding all props and setting data-slot="dropdown-menu-portal".
+ *
+ * @returns A DropdownMenu Portal element with the `data-slot="dropdown-menu-portal"` attribute and all provided props forwarded.
+ */
 function DropdownMenuPortal({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Portal>) {
@@ -20,6 +32,12 @@ function DropdownMenuPortal({
   )
 }
 
+/**
+ * Renders a dropdown menu trigger element that forwards all props and marks it with `data-slot="dropdown-menu-trigger"`.
+ *
+ * @param props - Props forwarded to the underlying Radix DropdownMenu Trigger component.
+ * @returns The trigger element with forwarded props and the `data-slot="dropdown-menu-trigger"` attribute.
+ */
 function DropdownMenuTrigger({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>) {
@@ -31,6 +49,13 @@ function DropdownMenuTrigger({
   )
 }
 
+/**
+ * Renders portal-mounted dropdown menu content with default styling and a configurable side offset.
+ *
+ * @param className - Additional className(s) to merge with the component's default styling
+ * @param sideOffset - Distance in pixels between the trigger and the content; defaults to 4
+ * @returns The dropdown menu content element wrapped in a Portal
+ */
 function DropdownMenuContent({
   className,
   sideOffset = 4,
@@ -51,6 +76,13 @@ function DropdownMenuContent({
   );
 }
 
+/**
+ * Renders a Radix DropdownMenu Group wrapper that provides a consistent data-slot hook.
+ *
+ * Renders a Radix DropdownMenu Group element with a `data-slot="dropdown-menu-group"` attribute and applies any provided props.
+ *
+ * @returns A React element for the DropdownMenu group with the `data-slot="dropdown-menu-group"` attribute.
+ */
 function DropdownMenuGroup({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Group>) {
@@ -59,6 +91,15 @@ function DropdownMenuGroup({
   )
 }
 
+/**
+ * Renders a styled dropdown menu item with optional inset spacing and a destructive visual variant.
+ *
+ * Adds data-slot="dropdown-menu-item" and exposes data-inset and data-variant attributes for styling hooks.
+ *
+ * @param inset - When true, applies inset spacing to visually offset the item.
+ * @param variant - Visual variant: `"default"` for normal styling, `"destructive"` for danger/destructive styling.
+ * @returns The rendered dropdown menu item element.
+ */
 function DropdownMenuItem({
   className,
   inset,
@@ -82,6 +123,13 @@ function DropdownMenuItem({
   )
 }
 
+/**
+ * A styled dropdown menu item that behaves like a checkbox and shows a check indicator when selected.
+ *
+ * @param className - Additional CSS classes to merge with the component's default styling
+ * @param checked - Whether the checkbox item is checked
+ * @returns The rendered dropdown menu checkbox item element
+ */
 function DropdownMenuCheckboxItem({
   className,
   children,
@@ -108,6 +156,11 @@ function DropdownMenuCheckboxItem({
   )
 }
 
+/**
+ * Renders a radio group element and forwards all received props.
+ *
+ * @returns A React element representing the radio group with data-slot="dropdown-menu-radio-group".
+ */
 function DropdownMenuRadioGroup({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.RadioGroup>) {
@@ -119,6 +172,11 @@ function DropdownMenuRadioGroup({
   )
 }
 
+/**
+ * Renders a styled radio item for use inside a dropdown menu radio group.
+ *
+ * @returns A radio menu item element that shows a circular selection indicator and renders `children` as its label.
+ */
 function DropdownMenuRadioItem({
   className,
   children,
@@ -143,6 +201,12 @@ function DropdownMenuRadioItem({
   )
 }
 
+/**
+ * Render a styled label for use inside the dropdown menu.
+ *
+ * @param inset - When `true`, applies additional left padding so the label lines up with inset items (e.g., items with leading icons).
+ * @returns A DropdownMenuPrimitive.Label element with consistent padding, font weight, and optional inset spacing.
+ */
 function DropdownMenuLabel({
   className,
   inset,
@@ -163,6 +227,11 @@ function DropdownMenuLabel({
   )
 }
 
+/**
+ * Renders a styled separator for dropdown menus.
+ *
+ * @returns A styled separator element for use inside dropdown menus
+ */
 function DropdownMenuSeparator({
   className,
   ...props
@@ -176,6 +245,14 @@ function DropdownMenuSeparator({
   )
 }
 
+/**
+ * Renders a styled span for displaying a keyboard shortcut aligned to the right of a menu item.
+ *
+ * The element includes a data-slot attribute ("dropdown-menu-shortcut") and applies compact, muted text styling;
+ * additional span props (including `className` and children) are forwarded.
+ *
+ * @returns A span element containing the shortcut content.
+ */
 function DropdownMenuShortcut({
   className,
   ...props
@@ -192,12 +269,23 @@ function DropdownMenuShortcut({
   )
 }
 
+/**
+ * Renders a dropdown submenu container that forwards all props and sets a consistent `data-slot` attribute.
+ *
+ * @returns A React element representing the dropdown submenu with props forwarded and `data-slot="dropdown-menu-sub"`.
+ */
 function DropdownMenuSub({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Sub>) {
   return <DropdownMenuPrimitive.Sub data-slot="dropdown-menu-sub" {...props} />
 }
 
+/**
+ * Renders a styled submenu trigger with a trailing chevron indicator.
+ *
+ * @param inset - When true, applies inset left padding for aligned, indented layout.
+ * @returns A DropdownMenu SubTrigger element that displays the provided children and a right-facing chevron icon.
+ */
 function DropdownMenuSubTrigger({
   className,
   inset,
@@ -222,6 +310,14 @@ function DropdownMenuSubTrigger({
   )
 }
 
+/**
+ * Renders a styled submenu content element for a dropdown submenu.
+ *
+ * Accepts all props for Radix's SubContent and applies a set of default styles and animation classes.
+ *
+ * @param className - Additional class names to append to the component's default styling
+ * @returns A SubContent element with default submenu styling and any provided props forwarded
+ */
 function DropdownMenuSubContent({
   className,
   ...props
